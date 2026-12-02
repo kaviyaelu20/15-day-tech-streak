@@ -1,0 +1,2 @@
+      3 ERROR Database connection failed
+      2 ERROR File not found
