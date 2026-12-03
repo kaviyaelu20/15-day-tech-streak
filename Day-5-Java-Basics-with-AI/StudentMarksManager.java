@@ -1,7 +1,7 @@
 
 import java.util.Scanner;
 
-public class Main {
+public class StudentMarksManager {
 
     // Method to accept valid marks
     public static int getMarks(Scanner sc, String subject) {
