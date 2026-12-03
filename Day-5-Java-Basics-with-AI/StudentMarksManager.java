@@ -1,12 +1,84 @@
+
+import java.util.Scanner;
+
 public class StudentMarksManager {
+
+    // Method to accept valid marks
+    public static int getMarks(Scanner sc, String subject) {
+
+        int marks;
+
+        while (true) {
+            System.out.print("Enter " + subject + " marks: ");
+
+            if (sc.hasNextInt()) {
+                marks = sc.nextInt();
+
+                if (marks >= 0 && marks <= 100) {
+                    return marks;
+                } else {
+                    System.out.println("Marks must be between 0 and 100.");
+                }
+
+            } else {
+                System.out.println("Please enter a valid number.");
+                sc.next();
+            }
+        }
+    }
+
+    // Method to calculate grade
+    public static String calculateGrade(double average) {
+
+        if (average >= 90) {
+            return "A";
+        } else if (average >= 80) {
+            return "B";
+        } else if (average >= 70) {
+            return "C";
+        } else if (average >= 60) {
+            return "D";
+        } else {
+            return "F";
+        }
+    }
 
     public static void main(String[] args) {
 
-        System.out.println("================================");
-        System.out.println("       STUDENT MARKS MANAGER");
-        System.out.println("================================");
+        Scanner sc = new Scanner(System.in);
+        String choice;
 
-        System.out.println("Welcome to Student Marks Manager!");
+        do {
+            System.out.println("\n================================");
+            System.out.println("       STUDENT MARKS MANAGER");
+            System.out.println("================================");
 
+            System.out.print("Enter student name: ");
+            String name = sc.nextLine();
+
+            int mark1 = getMarks(sc, "Subject 1");
+            int mark2 = getMarks(sc, "Subject 2");
+            int mark3 = getMarks(sc, "Subject 3");
+
+            int total = mark1 + mark2 + mark3;
+            double average = total / 3.0;
+
+            String grade = calculateGrade(average);
+
+            System.out.println("\n--------- STUDENT RESULT ---------");
+            System.out.println("Student Name: " + name);
+            System.out.println("Total Marks: " + total + "/300");
+            System.out.printf("Average: %.2f%n", average);
+            System.out.println("Grade: " + grade);
+            System.out.println("----------------------------------");
+
+            System.out.print("\nDo you want to enter another student? (yes/no): ");
+            choice = sc.nextLine();
+
+        } while (choice.equalsIgnoreCase("yes"));
+
+        System.out.println("\nThank you for using Student Marks Manager!");
+
+        sc.close();
     }
 }
