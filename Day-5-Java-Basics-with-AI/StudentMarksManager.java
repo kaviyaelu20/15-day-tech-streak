@@ -1,7 +1,7 @@
 
 import java.util.Scanner;
 
-public class StudentMarksManager {
+public class Main {
 
     // Method to accept valid marks
     public static int getMarks(Scanner sc, String subject) {
@@ -43,6 +43,7 @@ public class StudentMarksManager {
         }
     }
 
+    // Main method
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -60,11 +61,17 @@ public class StudentMarksManager {
             int mark2 = getMarks(sc, "Subject 2");
             int mark3 = getMarks(sc, "Subject 3");
 
+            // Clear leftover newline
+            sc.nextLine();
+
+            // Calculate total and average
             int total = mark1 + mark2 + mark3;
             double average = total / 3.0;
 
+            // Calculate grade
             String grade = calculateGrade(average);
 
+            // Display student result
             System.out.println("\n--------- STUDENT RESULT ---------");
             System.out.println("Student Name: " + name);
             System.out.println("Total Marks: " + total + "/300");
