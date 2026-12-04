@@ -49,3 +49,22 @@ VALUES
 (4, 3, 101),
 (5, 4, 103),
 (6, 5, 102);
+
+-- 7. Display all students
+SELECT * FROM Students;
+
+-- 8. Display only student names
+SELECT name FROM Students;
+
+-- 9. Display students in Year 2
+SELECT * FROM Students
+WHERE year = 2;
+
+-- 10. Display students alphabetically
+SELECT * FROM Students
+ORDER BY name ASC;
+
+-- 11. Display only the first two students
+SELECT * FROM Students
+LIMIT 2;
+
