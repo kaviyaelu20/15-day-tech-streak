@@ -23,3 +23,29 @@ CREATE TABLE Enrollments (
     FOREIGN KEY (student_id) REFERENCES Students(student_id),
     FOREIGN KEY (course_id) REFERENCES Courses(course_id)
 );
+
+-- 4. Insert student records
+INSERT INTO Students (student_id, name, email, year)
+VALUES
+(1, 'Kaviya', 'kaviya@example.com', 2),
+(2, 'Hema', 'hema@example.com', 2),
+(3, 'Arun', 'arun@example.com', 1),
+(4, 'Priya', 'priya@example.com', 1),
+(5, 'Rahul', 'rahul@example.com', 3);
+
+-- 5. Insert course records
+INSERT INTO Courses (course_id, course_name, duration_weeks)
+VALUES
+(101, 'SQL Foundations', 2),
+(102, 'Web Development', 4),
+(103, 'Python Programming', 3);
+
+-- 6. Insert enrollment records
+INSERT INTO Enrollments (enrollment_id, student_id, course_id)
+VALUES
+(1, 1, 101),
+(2, 1, 103),
+(3, 2, 102),
+(4, 3, 101),
+(5, 4, 103),
+(6, 5, 102);
