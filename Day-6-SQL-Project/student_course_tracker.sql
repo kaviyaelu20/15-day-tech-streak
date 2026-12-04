@@ -84,3 +84,25 @@ WHERE student_id = 6;
 -- 15. Verify the changes
 SELECT * FROM Students;
 
+
+-- 16. Count total students
+SELECT COUNT(*) AS total_students
+FROM Students;
+
+-- 17. Calculate average student year
+SELECT AVG(year) AS average_year
+FROM Students;
+
+-- 18. Find minimum student year
+SELECT MIN(year) AS minimum_year
+FROM Students;
+
+-- 19. Find maximum student year
+SELECT MAX(year) AS maximum_year
+FROM Students;
+
+-- 20. Count students in each year
+SELECT year, COUNT(*) AS student_count
+FROM Students
+GROUP BY year
+ORDER BY year;
