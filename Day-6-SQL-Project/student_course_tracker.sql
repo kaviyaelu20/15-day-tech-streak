@@ -68,3 +68,19 @@ ORDER BY name ASC;
 SELECT * FROM Students
 LIMIT 2;
 
+-- 12. Add a new student
+INSERT INTO Students (student_id, name, email, year)
+VALUES (6, 'Divya', 'divya@example.com', 2);
+
+-- 13. Update a student's year
+UPDATE Students
+SET year = 3
+WHERE student_id = 2;
+
+-- 14. Delete a student record
+DELETE FROM Students
+WHERE student_id = 6;
+
+-- 15. Verify the changes
+SELECT * FROM Students;
+
