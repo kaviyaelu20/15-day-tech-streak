@@ -106,3 +106,11 @@ SELECT year, COUNT(*) AS student_count
 FROM Students
 GROUP BY year
 ORDER BY year;
+
+-- 21. Join Students, Enrollments and Courses
+SELECT Students.name, Courses.course_name
+FROM Enrollments
+INNER JOIN Students
+    ON Enrollments.student_id = Students.student_id
+INNER JOIN Courses
+    ON Enrollments.course_id = Courses.course_id;
