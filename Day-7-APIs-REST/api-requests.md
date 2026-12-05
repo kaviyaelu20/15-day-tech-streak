@@ -32,3 +32,36 @@ The server successfully processed the GET request and returned the requested pos
 ---
 
 More API requests will be documented here as I explore POST, PUT, PATCH and DELETE methods.
+
+
+## 2. POST Request – Create a New Post
+
+**HTTP Method:** POST
+
+**API Endpoint:**
+`https://jsonplaceholder.typicode.com/posts`
+
+**Purpose:**
+To send new data to the server and create a post.
+
+**Request Body:**
+```json
+{
+  "title": "My First API Request",
+  "body": "I am learning APIs and REST on Day 7 of my 15-Day Tech Streak.",
+  "userId": 1
+}
+```
+
+**Response Status:** 201 Created
+
+**Response Format:** JSON
+
+**Generated Post ID:** 101
+
+**Observation:**
+The server successfully accepted the POST request and returned the submitted data along with a newly generated post ID.
+
+**Screenshot:** `screenshots/POST-Create-Post.png`
+
+**Note:** JSONPlaceholder simulates POST operations. The created post is not permanently stored.
