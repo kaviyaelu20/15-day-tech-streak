@@ -65,3 +65,37 @@ The server successfully accepted the POST request and returned the submitted dat
 **Screenshot:** `screenshots/POST-Create-Post.png`
 
 **Note:** JSONPlaceholder simulates POST operations. The created post is not permanently stored.
+
+
+## 3. PUT Request – Update an Existing Post
+
+**HTTP Method:** PUT
+
+**API Endpoint:**
+`https://jsonplaceholder.typicode.com/posts/1`
+
+**Purpose:**
+To update an existing post by replacing its data.
+
+**Request Body:**
+```json
+{
+  "userId": 1,
+  "id": 1,
+  "title": "Updated API Learning Post",
+  "body": "I am learning PUT requests as part of my 15-Day Tech Streak."
+}
+```
+
+**Response Status:** 200 OK
+
+**Response Format:** JSON
+
+**Updated Post ID:** 1
+
+**Observation:**
+The server successfully processed the PUT request and returned the updated post details in JSON format.
+
+**Screenshot:** `screenshots/PUT-Update-Post.png`
+
+**Note:** JSONPlaceholder simulates PUT operations. The changes are not permanently stored.
