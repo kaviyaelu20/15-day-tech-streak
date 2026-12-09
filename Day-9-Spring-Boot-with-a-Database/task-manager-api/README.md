@@ -1,8 +1,10 @@
+[![Task Manager CI](https://github.com/kaviyaelu20/15-day-tech-streak/actions/workflows/ci.yml/badge.svg)](https://github.com/kaviyaelu20/15-day-tech-streak/actions/workflows/ci.yml)
+
 # Day 9 – Spring Boot with a Database
 
 ## Task Manager REST API
 
-A database-connected REST API built using **Java and Spring Boot** to manage tasks. This project demonstrates CRUD operations, database integration, input validation, and persistent data storage.
+A database-connected REST API built using **Java and Spring Boot** to manage tasks. This project demonstrates CRUD operations, database integration, input validation, persistent data storage, and automated testing.
 
 ## Technologies Used
 
@@ -13,6 +15,10 @@ A database-connected REST API built using **Java and Spring Boot** to manage tas
 - Hibernate
 - H2 Database
 - Maven
+- JUnit 5
+- Mockito
+- MockMvc
+- GitHub Actions
 
 ## Features
 
@@ -23,7 +29,9 @@ A database-connected REST API built using **Java and Spring Boot** to manage tas
 - Delete a task
 - Validate task titles
 - Store task data in an H2 database
-- Preserve data even after application restarts
+- Preserve data after application restarts
+- Automated service and controller tests
+- Continuous Integration using GitHub Actions
 
 ## Database Configuration
 
@@ -33,9 +41,7 @@ Database URL:
 
 `jdbc:h2:file:./data/tasksdb`
 
-Unlike an in-memory database, the file-based database preserves task records after the application is restarted.
-
-The H2 Console is enabled for database inspection.
+The file-based database preserves task records after the application is restarted.
 
 ## API Endpoints
 
@@ -59,7 +65,7 @@ The H2 Console is enabled for database inspection.
 
 ## Input Validation
 
-The API includes validation using:
+The API uses:
 
 - `@NotBlank` – Prevents empty task titles.
 - `@Size(max = 100)` – Limits task titles to 100 characters.
@@ -67,47 +73,33 @@ The API includes validation using:
 
 Invalid task titles are rejected with HTTP 400 Bad Request.
 
+## Testing
+
+The project includes:
+
+- JUnit 5 for unit testing.
+- Mockito for mocking service dependencies.
+- MockMvc for controller testing.
+
+**Test results: 12 passed, 0 failures, 0 errors.**
+
+## Continuous Integration
+
+GitHub Actions automatically runs Maven tests whenever code is pushed to the `main` branch or a pull request is created.
+
+Workflow file: `.github/workflows/ci.yml`
+
 ## How to Run
 
 1. Clone the repository.
 2. Open the project folder in the terminal.
-3. Run the application:
+3. Run:
 
 ```bash
 mvn spring-boot:run
 ```
 
-4. The API will be available at:
-
-`http://localhost:8080`
-
-## Project Structure
-
-```text
-task-manager-api/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/com/example/taskmanager/
-│   │   │   ├── model/
-│   │   │   │   └── Task.java
-│   │   │   ├── TaskController.java
-│   │   │   ├── TaskRepository.java
-│   │   │   ├── TaskService.java
-│   │   │   ├── HelloController.java
-│   │   │   └── TaskmanagerApplication.java
-│   │   │
-│   │   └── resources/
-│   │       └── application.properties
-│   │
-│   └── test/
-│       └── java/com/example/taskmanager/
-│           └── TaskmanagerApplicationTests.java
-│
-├── .gitignore
-├── pom.xml
-└── README.md
-```
+4. API base URL: `http://localhost:8080`
 
 ## Learning Outcomes
 
@@ -117,7 +109,8 @@ task-manager-api/
 - Connecting Spring Boot with an H2 database.
 - Using Spring Data JPA and Hibernate.
 - Implementing input validation.
-- Understanding persistent database storage.
+- Writing unit and controller tests.
+- Automating tests using GitHub Actions.
 
 ---
 
