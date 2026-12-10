@@ -109,3 +109,15 @@ Cloud deployment is the next step.
 
 ### 3. Database Persistence Test
 ![Database Persistence](screenshots/database-persistence.png)
+
+## Project Status
+
+- [x] Spring Boot application containerized using Docker.
+- [x] Docker image built successfully.
+- [x] Docker Compose configuration created and tested.
+- [x] REST API tested inside the Docker container.
+- [x] Database persistence verified using Docker volumes.
+- [x] Screenshots and documentation added to GitHub.
+- [ ] Cloud deployment – planned as a future enhancement.
+
+**Note:** The application currently runs locally using Docker and Docker Compose. Cloud deployment has not yet been performed.
