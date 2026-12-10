@@ -2,12 +2,14 @@
 # Day 11 – Docker and Cloud Deployment
 
 ## Objective
-Learn Docker fundamentals, containerize a Spring Boot REST API, and manage the application using Docker Compose.
+Learn Docker fundamentals, containerize a Spring Boot REST API, manage the application using Docker Compose, and deploy it to the cloud using Render.
 
 ## Project Overview
 This project uses the Task Manager REST API developed on Day 9.
 
-The Spring Boot application is packaged into a Docker image and run inside a container. Docker Compose manages the application, while a named Docker volume preserves H2 database data.
+The Spring Boot application is packaged into a Docker image and run inside a container. Docker Compose manages the local application, while a named Docker volume preserves H2 database data.
+
+The application is also deployed to Render using Docker and is accessible through a public URL.
 
 ## Technologies Used
 - Java 17
@@ -17,6 +19,7 @@ The Spring Boot application is packaged into a Docker image and run inside a con
 - Docker Compose
 - H2 Database
 - REST API
+- Render (Cloud Deployment)
 
 ## Project Structure
 ```text
@@ -25,6 +28,9 @@ Day-11-Docker-and-Cloud-Deployment/
 ├── docker-compose.yml
 ├── README.md
 └── screenshots/
+    ├── docker-build.png
+    ├── container-running.png
+    └── database-persistence.png
 ```
 
 ## Dockerfile
@@ -76,7 +82,37 @@ docker compose -f Day-11-Docker-and-Cloud-Deployment/docker-compose.yml down
 ## Database Persistence
 A named Docker volume (`task-data`) is mounted at `/app/data`.
 
-The application was stopped and recreated using Docker Compose. The previously created task was still available after restarting the container, verifying database persistence.
+The application was stopped and recreated using Docker Compose. The previously created task was still available after restarting the container, verifying database persistence locally.
+
+## Cloud Deployment
+
+The Task Manager API was successfully deployed to **Render** using Docker.
+
+### Live Application
+**Application URL:**
+
+https://task-manager-api-3wkk.onrender.com
+
+**REST API Endpoint:**
+
+https://task-manager-api-3wkk.onrender.com/api/tasks
+
+### Cloud Deployment Configuration
+- Platform: Render
+- Deployment method: Docker
+- Runtime: Java 17
+- Application framework: Spring Boot
+- Container port: 10000
+- Maven dependency resolution: Google Asia Pacific Maven Central mirror
+
+### Deployment Verification
+- Docker image built successfully on Render.
+- Spring Boot application started successfully.
+- Tomcat started on port 10000.
+- Render confirmed that the service was live.
+- Public REST API endpoint tested successfully.
+
+**Note:** Render's free instance may spin down after inactivity. The H2 file-based database uses temporary filesystem storage, so data may not persist across restarts or redeployments.
 
 ## Test Results
 - Docker image built successfully.
@@ -84,7 +120,9 @@ The application was stopped and recreated using Docker Compose. The previously c
 - GET request tested successfully.
 - POST request tested successfully.
 - Task retrieved successfully.
-- Database persistence verified after container recreation.
+- Database persistence verified after local container recreation.
+- Cloud deployment completed successfully.
+- Live REST API endpoint tested successfully.
 
 ## Learning Outcomes
 - Understood Docker images and containers.
@@ -93,11 +131,19 @@ The application was stopped and recreated using Docker Compose. The previously c
 - Learned about Docker named volumes.
 - Verified REST API functionality inside a container.
 - Tested database persistence across container recreation.
+- Learned how to deploy a Dockerized Spring Boot application to the cloud.
+- Successfully deployed and tested a live REST API using Render.
 
-## Status
-Docker containerization and Docker Compose testing completed successfully.
+## Project Status
 
-Cloud deployment is the next step.
+- [x] Spring Boot application containerized using Docker.
+- [x] Docker image built successfully.
+- [x] Docker Compose configuration created and tested.
+- [x] REST API tested inside the Docker container.
+- [x] Database persistence verified using Docker volumes.
+- [x] Screenshots and documentation added to GitHub.
+- [x] Application deployed successfully to Render.
+- [x] Live cloud API endpoint tested successfully.
 
 ## Screenshots
 
@@ -109,15 +155,3 @@ Cloud deployment is the next step.
 
 ### 3. Database Persistence Test
 ![Database Persistence](screenshots/database-persistence.png)
-
-## Project Status
-
-- [x] Spring Boot application containerized using Docker.
-- [x] Docker image built successfully.
-- [x] Docker Compose configuration created and tested.
-- [x] REST API tested inside the Docker container.
-- [x] Database persistence verified using Docker volumes.
-- [x] Screenshots and documentation added to GitHub.
-- [ ] Cloud deployment – planned as a future enhancement.
-
-**Note:** The application currently runs locally using Docker and Docker Compose. Cloud deployment has not yet been performed.
