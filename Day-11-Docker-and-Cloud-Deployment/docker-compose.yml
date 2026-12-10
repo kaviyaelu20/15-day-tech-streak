@@ -1,0 +1,14 @@
+services:
+  task-api:
+    build:
+      context: ../Day-9-Spring-Boot-with-a-Database/task-manager-api
+      dockerfile: ../../Day-11-Docker-and-Cloud-Deployment/Dockerfile
+    container_name: task-api-compose
+    ports:
+      - "8080:8080"
+    volumes:
+      - task-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  task-data:

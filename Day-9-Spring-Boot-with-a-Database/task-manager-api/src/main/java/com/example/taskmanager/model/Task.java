@@ -19,22 +19,22 @@ public class Task {
     private Long id;
 
     @NotBlank(message = "Task title cannot be empty")
-@Size(max = 100, message = "Task title cannot exceed 100 characters")
-@Column(nullable = false)
-private String title;
+    @Size(max = 100, message = "Task title cannot exceed 100 characters")
+    @Column(nullable = false)
+    private String title;
 
     private String description;
 
-    private boolean completed;
+    private Boolean completed = false;
 
     public Task() {
     }
 
-    public Task(Long id, String title, String description, boolean completed) {
+   public Task(Long id, String title, String description, Boolean completed) {
         this.id = id;
         this.title = title;
         this.description = description;
-        this.completed = completed;
+        this.completed = completed != null ? completed : false;
     }
 
     public Long getId() {
@@ -61,11 +61,11 @@ private String title;
         this.description = description;
     }
 
-    public boolean isCompleted() {
+    public Boolean isCompleted() {
         return completed;
     }
 
-    public void setCompleted(boolean completed) {
-        this.completed = completed;
+    public void setCompleted(Boolean completed) {
+        this.completed = completed != null ? completed : false;
     }
 }
