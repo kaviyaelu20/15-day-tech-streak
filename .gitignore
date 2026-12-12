@@ -1,0 +1,11 @@
+
+# Java build files
+**/target/
+
+# Local database files
+**/data/*.mv.db
+**/data/*.trace.db
+**/data/*.lock.db
+
+# ZIP archives
+*.zip

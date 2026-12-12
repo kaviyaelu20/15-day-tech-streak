@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Smart Expense Tracker</h1>
+        <p>Track your money. Manage your future.</p>
+
+        <div class="expense-form">
+            <h2>Add New Expense</h2>
+
+            <form id="expenseForm">
+                <input type="text" id="description"
+                    placeholder="Expense description" required>
+
+                <input type="number" id="amount"
+                    placeholder="Amount (₹)" min="0.01" step="0.01" required>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <input type="date" id="date" required>
+
+                <button type="submit">Add Expense</button>
+            </form>
+        </div>
+
+               
+                    <div class="summary-box">
+            <h2>Monthly Expense Summary</h2>
+
+            <label for="summaryMonth">Select Month:</label>
+            <input type="month" id="summaryMonth">
+
+            <h3>Total Monthly Spending: ₹<span id="monthlyTotal">0.00</span></h3>
+
+            <p>Number of Expenses: <span id="expenseCount">0</span></p>
+
+                       <h3>Category-wise Spending</h3>
+            <div id="categorySummary"></div>
+
+            <h3>Spending Distribution</h3>
+            <canvas id="categoryChart"></canvas>
+
+            <h3>Budget vs Spending</h3>
+            <canvas id="budgetChart"></canvas>
+        </div>
+        <div class="budget-box">
+            <h2>Monthly Budget Tracker</h2>
+
+            <label for="monthlyBudget">Set Your Monthly Budget (₹):</label>
+            <input
+                type="number"
+                id="monthlyBudget"
+                placeholder="Enter your budget"
+                min="1"
+                step="0.01"
+            >
+
+            <button id="saveBudget">Save Budget</button>
+
+            <h3>Monthly Budget: ₹<span id="budgetAmount">0.00</span></h3>
+
+            <h3>Remaining Budget: ₹<span id="remainingBudget">0.00</span></h3>
+
+            <p id="budgetMessage">Set a budget to get started!</p>
+        </div>
+        <div class="expense-list">
+            <h2>Your Expenses</h2>
+            <h3>Total Spending: ₹<span id="total">0.00</span></h3>
+
+            <div id="expenseList">
+                Loading expenses...
+            </div>
+        </div>
+    </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
