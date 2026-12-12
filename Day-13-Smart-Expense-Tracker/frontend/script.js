@@ -1,5 +1,5 @@
 
-const API_URL = "https://cuddly-fiesta-jrqwr44gxpv63pjj7-8081.app.github.dev/api/expenses";
+const API_URL = "https://smart-expense-tracker-api-4fb8.onrender.com/api/expenses";
 
 // HTML elements
 const expenseForm = document.getElementById("expenseForm");
