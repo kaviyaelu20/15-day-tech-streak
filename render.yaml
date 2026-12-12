@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: smart-expense-tracker-api
+    runtime: docker
+    plan: free
+    rootDir: Day-13-Smart-Expense-Tracker/backend/expense-tracker
+    healthCheckPath: /api/expenses
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
